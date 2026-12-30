@@ -1,0 +1,38 @@
+name: ABGAME Bot Runner
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */5 * * *"
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install python-telegram-bot==21.6
+
+      - name: Run ABGAME bot
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          APPROVE_BOT_TOKEN: ${{ secrets.APPROVE_BOT_TOKEN }}
+          TX_CHAT_ID: ${{ secrets.TX_CHAT_ID }}
+          TX_ADMIN_IDS: ${{ secrets.TX_ADMIN_IDS }}
+          TX_QR_NAME: ${{ secrets.TX_QR_NAME }}
+          TX_MAIN_BOT_LINK: ${{ secrets.TX_MAIN_BOT_LINK }}
+          TX_ROOM_LINK: ${{ secrets.TX_ROOM_LINK }}
+          TX_CSKH_LINK: ${{ secrets.TX_CSKH_LINK }}
+          TX_CHANNEL_LINK: ${{ secrets.TX_CHANNEL_LINK }}
+        run: python3 abgame_all_in_one_2.py
+        
